@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Scientifique A3</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #7ba3c5;
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 1123px;
+            height: 1587px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #7ba3c5 0%, #9dbdd9 100%);
+            padding: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        header {
+            background: linear-gradient(to right, #7ba3c5, #9dbdd9);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 3px solid #5a8aaf;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            border: 3px solid #8b4513;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            color: #8b4513;
+        }
+        
+        .event-info {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin: 5px 100px 10px 100px;
+            color: #000;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .author-info {
+            text-align: center;
+            font-size: 11px;
+            color: #000;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .section {
+            background: white;
+            padding: 12px;
+            border: 2px solid #999;
+            min-height: 200px;
+            position: relative;
+        }
+        
+        .section h2 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #000;
+            font-weight: bold;
+            border-bottom: 2px solid #333;
+            padding-bottom: 4px;
+        }
+        
+        .section-subtitle {
+            font-size: 9px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .section p, .section ul {
+            font-size: 9px;
+            line-height: 1.4;
+            color: #333;
+        }
+        
+        .section ul {
+            padding-left: 15px;
+            margin: 5px 0;
+        }
+        
+        .section li {
+            margin-bottom: 3px;
+        }
+        
+        .key-box {
+            background: #e3f2fd;
+            padding: 8px;
+            margin: 8px 0;
+            border-left: 3px solid #2196f3;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+        
+        .key-box strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #1976d2;
+        }
+        
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin: 8px 0;
+            font-size: 8px;
+        }
+        
+        .method-box {
+            background: #f5f5f5;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        
+        .method-box strong {
+            display: block;
+            color: #2c5aa0;
+            margin-bottom: 3px;
+            font-size: 8px;
+        }
+        
+        canvas {
+            max-height: 180px !important;
+            margin: 8px 0;
+        }
+        
+        .chart-legend {
+            font-size: 8px;
+            font-style: italic;
+            text-align: center;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .biblio {
+            font-size: 7.5px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            color: #444;
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        
+        .contact p {
+            font-size: 9px;
+            margin: 3px 0;
+        }
+        
+        footer {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid #5a8aaf;
+            display: flex;
+            justify-content: space-between;
+            font-size: 8px;
+            color: #000;
+        }
+        
+        .result-item {
+            background: #fff3cd;
+            padding: 5px;
+            margin: 4px 0;
+            border-left: 3px solid #ffc107;
+            font-size: 9px;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <header>
+            <div class="logo">ISSEP<br>Kef</div>
+            <div class="event-info">ISSEPK<br>2025-2026</div>
+            
+            <h1>L'impact de la pratique sportive sur le developpement social et psychologique</h1>
+            <p class="subtitle">Siwar Karoui - Institut Superieur du Sport et de l'Education Physique du Kef</p>
+        </header>
+        
+        <div class="grid">
+            <!-- COLONNE 1 -->
+            <div>
+                <div class="section">
+                    <h2>1- Introduction</h2>
+                    <p>La pratique sportive renforce le developpement psychosocial des adolescents (12-18 ans) :</p>
+                    <ul>
+                        <li>Amelioration de l'estime de soi</li>
+                        <li>Inclusion sociale et sentiment d'appartenance</li>
+                        <li>Gestion des emotions (stress, colere)</li>
+                        <li>Developpement de la resilience</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>2- Methodologie</h2>
+                    <p class="section-subtitle">(ou question de recherche)</p>
+                    
+                    <p style="font-weight: bold; margin-bottom: 6px;">Question : Comment les sports de ballons influencent-ils le developpement psychosocial des adolescents ?</p>
+                    
+                    <div class="method-grid">
+                        <div class="method-box">
+                            <strong>Type d'etude</strong>
+                            <p>Essai controle randomise (6 mois)</p>
+                        </div>
+                        <div class="method-box">
+                            <strong>Echantillon</strong>
+                            <p>Groupe exp. (n=100)<br>Groupe ctrl. (n=100)</p>
+                        </div>
+                        <div class="method-box">
+                            <strong>Intervention</strong>
+                            <p>Sports de ballons 3x/semaine</p>
+                        </div>
+                        <div class="method-box">
+                            <strong>Outils</strong>
+                            <p>Rosenberg, ERQ, Echelle cohesion</p>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 6px; font-size: 8px;"><strong>Analyses :</strong> Test Student, ANOVA</p>
+                </div>
+            </div>
+            
+            <!-- COLONNE 2 -->
+            <div>
+                <div class="section">
+                    <h2>3- Analyse et resultats</h2>
+                    <canvas id="chart1"></canvas>
+                    <div class="chart-legend">Evolution des scores (echelle 0-40) - Pre-test vs Post-test</div>
+                    
+                    <div class="result-item">
+                        <strong>Ameliorations significatives (p&lt;0.001) :</strong><br>
+                        Estime de soi : +34.7% | Relations : +41.3% | Emotions : +41.3%
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>4- Illustration</h2>
+                    <p class="section-subtitle">(image, graphique, schema, photo ou autre)</p>
+                    <canvas id="chart2"></canvas>
+                    <div class="chart-legend">Profil des competences psychosociales apres 6 mois d'intervention</div>
+                </div>
+                
+                <div class="section">
+                    <h2>5- Illustration</h2>
+                    <canvas id="chart3"></canvas>
+                    <div class="chart-legend">Evolution mensuelle du score d'estime de soi sur 6 mois</div>
+                </div>
+            </div>
+            
+            <!-- COLONNE 3 -->
+            <div>
+                <div class="section">
+                    <h2>6- Synthese/Conclusion</h2>
+                    <p class="section-subtitle">(ou recommandations)</p>
+                    
+                    <div class="key-box">
+                        <strong>RESULTATS CLES :</strong>
+                        Les sports collectifs ameliorent significativement :<br>
+                        - L'estime de soi (+34.7%)<br>
+                        - Les competences sociales (+41.3%)<br>
+                        - La regulation emotionnelle (+41.3%)
+                    </div>
+                    
+                    <p style="margin-top: 8px;"><strong>RECOMMANDATION :</strong></p>
+                    <p>Garantir l'acces equitable aux activites sportives pour tous les adolescents via programmes scolaires et politiques publiques inclusives.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>7- Bibliographie</h2>
+                    <p class="section-subtitle">(ou references)</p>
+                    
+                    <div class="biblio">
+                        <strong>Fox, K.R.</strong> (2000). Physical activity and psychological well-being (pp. 13-63).
+                    </div>
+                    <div class="biblio">
+                        <strong>Liu, M. et al.</strong> (2015). Physical activity and self-esteem. <em>PLOS ONE</em>, 10(8).
+                    </div>
+                    <div class="biblio">
+                        <strong>Deflandre, A.</strong> (2000). L'activite physique chez l'adolescent [These].
+                    </div>
+                    <div class="biblio">
+                        <strong>Bernard, J.</strong> (2017). Le sport comme levier de developpement [Memoire].
+                    </div>
+                    <div class="biblio">
+                        <strong>Coslin, P.G.</strong> Psychologie de l'adolescent. Universite Paris Descartes.
+                    </div>
+                    
+                    <p style="font-size: 7px; margin-top: 6px; font-style: italic;">Respectez les normes redactionnelles de votre departement.</p>
+                </div>
+                
+                <div class="section" style="min-height: auto;">
+                    <h2>8- Remerciements et contact</h2>
+                    <p style="font-size: 9px; margin-bottom: 6px;">N'hesitez pas a remercier ceux qui vous ont fourni de l'aide !</p>
+                    
+                    <div class="contact">
+                        <p><strong>REMERCIEMENTS</strong></p>
+                        <p>Academie sportive de Kesra - 200 participants - ISSEP Kef</p>
+                        <p style="margin-top: 8px;"><strong>siwarkaroui017@gmail.com</strong></p>
+                        <p>Site internet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div>
+                <p><strong>Ministere de la Jeunesse et du Sport</strong></p>
+                <p>Ministere de l'Enseignement Superieur et de la Recherche Scientifique</p>
+            </div>
+            <div style="text-align: right;">
+                <p><strong>Institut Superieur du Sport et de l'Education Physique du Kef</strong></p>
+                <p>Universite de Jendouba - Tunisie</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Graphique 1 : Histogramme groupe
+        const ctx1 = document.getElementById('chart1').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Estime de soi', 'Relations sociales', 'Gestion emotions'],
+                datasets: [{
+                    label: 'Pre-test Exp.',
+                    data: [24.2, 22.5, 20.8],
+                    backgroundColor: '#90caf9'
+                }, {
+                    label: 'Post-test Exp.',
+                    data: [32.6, 31.8, 29.4],
+                    backgroundColor: '#1976d2'
+                }, {
+                    label: 'Pre-test Ctrl.',
+                    data: [23.8, 22.9, 21.2],
+                    backgroundColor: '#e0e0e0'
+                }, {
+                    label: 'Post-test Ctrl.',
+                    data: [24.5, 23.2, 21.8],
+                    backgroundColor: '#9e9e9e'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: { font: { size: 8 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 40,
+                        ticks: { font: { size: 8 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 8 } }
+                    }
+                }
+            }
+        });
+
+        // Graphique 2 : Radar
+        const ctx2 = document.getElementById('chart2').getContext('2d');
+        new Chart(ctx2, {
+            type: 'radar',
+            data: {
+                labels: ['Confiance', 'Travail equipe', 'Communication', 'Leadership', 'Gestion conflits', 'Perseverance'],
+                datasets: [{
+                    label: 'Groupe Experimental',
+                    data: [8.2, 8.5, 7.9, 7.1, 7.6, 8.3],
+                    backgroundColor: 'rgba(25, 118, 210, 0.2)',
+                    borderColor: '#1976d2',
+                    borderWidth: 2
+                }, {
+                    label: 'Groupe Controle',
+                    data: [5.1, 4.8, 5.3, 4.6, 5.0, 5.4],
+                    backgroundColor: 'rgba(158, 158, 158, 0.2)',
+                    borderColor: '#9e9e9e',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: { font: { size: 8 } }
+                    }
+                },
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 10,
+                        ticks: { 
+                            stepSize: 2,
+                            font: { size: 7 }
+                        },
+                        pointLabels: {
+                            font: { size: 7 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique 3 : Courbes
+        const ctx3 = document.getElementById('chart3').getContext('2d');
+        new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: ['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+                datasets: [{
+                    label: 'Groupe Experimental',
+                    data: [24.2, 26.1, 27.8, 29.3, 30.5, 31.7, 32.6],
+                    borderColor: '#1976d2',
+                    backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                }, {
+                    label: 'Groupe Controle',
+                    data: [23.8, 24.0, 24.1, 24.2, 24.3, 24.4, 24.5],
+                    borderColor: '#9e9e9e',
+                    backgroundColor: 'rgba(158, 158, 158, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: { font: { size: 8 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 20,
+                        max: 35,
+                        ticks: { font: { size: 8 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 8 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
